@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PromedioAcademicoApp.Views.PromedioPage"
+             Title="Promedio Académico">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label Text="Cálculo de Promedio" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="Calificación Unidad 1 (0 - 10):" />
+            <Entry Placeholder="Ej. 8.5" 
+                   Keyboard="Numeric" 
+                   Text="{Binding Calificacion1Text}" />
+
+            <Label Text="Calificación Unidad 2 (0 - 10):" />
+            <Entry Placeholder="Ej. 9.0" 
+                   Keyboard="Numeric" 
+                   Text="{Binding Calificacion2Text}" />
+
+            <Label Text="Calificación Unidad 3 (0 - 10):" />
+            <Entry Placeholder="Ej. 10" 
+                   Keyboard="Numeric" 
+                   Text="{Binding Calificacion3Text}" />
+
+            <Button Text="Calcular promedio" 
+                    Command="{Binding CalcularPromedioCommand}" 
+                    Margin="0,10,0,0" />
+
+            <!-- Mensaje de error -->
+            <Label Text="{Binding MensajeError}" 
+                   TextColor="Red" 
+                   FontAttributes="Bold" />
+
+            <!-- Resultados -->
+            <Label Text="{Binding PromedioResultado}" 
+                   FontSize="20" 
+                   FontAttributes="Bold" />
+
+            <Label Text="{Binding NivelResultado}" 
+                   FontSize="20" 
+                   FontAttributes="Bold" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
